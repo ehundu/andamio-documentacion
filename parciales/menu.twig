@@ -1,0 +1,12 @@
+{# El menú de la documentación: las secciones de datos/secciones.yml, cada una con sus páginas por `orden` #}
+{% for s in datos.secciones %}
+{% set paginas = coleccion('documentacion')|donde('seccion', s.clave)|orden('orden') %}
+{% if paginas|length %}
+<h2 class="doc__seccion">{{ s.titulo }}</h2>
+<ul>
+  {% for p in paginas %}
+  <li><a href="{{ p.url }}"{% if p.url == pagina.url %} aria-current="page"{% endif %}>{{ p.titulo }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endfor %}

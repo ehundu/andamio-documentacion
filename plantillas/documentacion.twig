@@ -1,0 +1,59 @@
+{% extends 'plantillas/base.twig' %}
+
+{# Una página de la documentación: el menú por secciones a la izquierda, el texto en el centro y el índice de la página
+   a la derecha. En pantallas estrechas, el menú y el índice son dos desplegables, sin JavaScript. #}
+{% block cuerpo %}
+{# Todas las páginas en el orden del menú (las secciones como están en datos/secciones.yml y, dentro de cada una, por
+   `orden`), para saber cuál va antes y cuál después #}
+{% set lista = [] %}
+{% for s in datos.secciones %}
+{% set lista = lista|merge(coleccion('documentacion')|donde('seccion', s.clave)|orden('orden')) %}
+{% endfor %}
+{% set anterior = lista|anterior(pagina) %}
+{% set siguiente = lista|siguiente(pagina) %}
+{% set seccion = datos.secciones|filter(s => s.clave == pagina.seccion)|first %}
+<div class="contenedor doc">
+  <nav class="doc__menu" aria-label="Menú de la documentación">
+    {% include 'parciales/menu.twig' %}
+  </nav>
+
+  <article class="doc__cuerpo">
+    <details class="doc__plegable doc__plegable--menu">
+      <summary>Menú de la documentación</summary>
+      {% include 'parciales/menu.twig' %}
+    </details>
+
+    <header>
+      {% if seccion %}<p class="doc__migas">{{ seccion.titulo }}</p>{% endif %}
+      <h1>{{ pagina.titulo }}</h1>
+      {% if pagina.descripcion %}<p class="doc__resumen">{{ pagina.descripcion }}</p>{% endif %}
+    </header>
+
+    {% if pagina.encabezados %}
+    <details class="doc__plegable doc__plegable--indice">
+      <summary>En esta página</summary>
+      {% include 'parciales/indice.twig' %}
+    </details>
+    {% endif %}
+
+    <div class="prosa">{{ pagina.contenido }}</div>
+
+    <nav class="doc__pasos" aria-label="Página anterior y siguiente">
+      {% if anterior %}<a class="doc__paso doc__paso--atras" href="{{ anterior.url }}" rel="prev"><span>Anterior</span>{{ anterior.titulo }}</a>{% endif %}
+      {% if siguiente %}<a class="doc__paso doc__paso--adelante" href="{{ siguiente.url }}" rel="next"><span>Siguiente</span>{{ siguiente.titulo }}</a>{% endif %}
+    </nav>
+
+    {# El enlace para editar la página en el repositorio: sale si `repositorio` está en datos/cliente.yml #}
+    {% if datos.cliente.repositorio %}
+    <p class="doc__editar"><a href="{{ datos.cliente.repositorio }}/edit/{{ datos.cliente.rama }}/contenido/{{ pagina.ruta }}" target="_blank" rel="noopener noreferrer">Editar esta página<span class="oculto"> (se abre en una pestaña nueva)</span></a></p>
+    {% endif %}
+  </article>
+
+  {% if pagina.encabezados %}
+  <aside class="doc__indice" aria-label="En esta página">
+    <h2 class="doc__seccion">En esta página</h2>
+    {% include 'parciales/indice.twig' %}
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

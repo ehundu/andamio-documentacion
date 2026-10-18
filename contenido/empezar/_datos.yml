@@ -1,0 +1,5 @@
+# Lo que comparten las páginas de esta sección: su plantilla, la sección del menú a la que pertenecen (la clave de
+# datos/secciones.yml) y la etiqueta que las reúne en la colección «documentacion»
+plantilla: documentacion
+seccion: empezar
+etiquetas: [documentacion]

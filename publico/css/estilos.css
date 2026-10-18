@@ -1,0 +1,561 @@
+/* Los estilos del sitio, en un solo fichero. Los colores y las medidas están arriba, en variables:
+   cambiando esas líneas cambia el aspecto de todo. Respeta el modo oscuro del sistema. */
+
+:root {
+  --fondo: #fbfaf7;
+  --tinta: #1f2328;
+  --texto: #464b52;
+  --apagado: #6b7077;
+  --acento: #a63d2f;
+  --linea: #e2ded6;
+  --codigo: #efebe3;
+  --noche: #1f2328;
+  --noche-texto: #ece9e2;
+  --tarjeta: #ffffff;
+
+  --tipo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Lo máximo que ocupa el conjunto del menú, el texto y el índice, y lo que ocupa el texto solo */
+  --ancho: 76rem;
+  --ancho-texto: 46rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #17181a;
+    --tinta: #f2f0eb;
+    --texto: #c9c6bf;
+    --apagado: #99968f;
+    --acento: #e88b77;
+    --linea: #34363a;
+    --codigo: #25272a;
+    --noche: #0f1011;
+    --noche-texto: #ece9e2;
+    --tarjeta: #1d1f22;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 1.0625rem/1.65 var(--tipo);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--tinta);
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw + 1rem, 3rem);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--acento);
+}
+
+/* Siempre se ve dónde está el foco del teclado */
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  width: min(100% - 2rem, var(--ancho));
+  margin-inline: auto;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* El enlace para saltar al contenido: solo se ve al llegar a él con el teclado */
+.saltar {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+/* La cabecera y el pie */
+
+.cabecera {
+  border-bottom: 1px solid var(--linea);
+}
+
+.cabecera__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.cabecera__nombre {
+  color: var(--tinta);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cabecera__enlace {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.cabecera__enlace:hover {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.pie {
+  padding-block: 2rem;
+  border-top: 1px solid var(--linea);
+  color: var(--apagado);
+  font-size: 0.9375rem;
+}
+
+.pie p {
+  margin: 0.25rem 0;
+}
+
+/* Una página suelta (el 404) */
+
+.pagina {
+  width: min(100% - 2rem, var(--ancho-texto));
+  padding-block: 3rem 4rem;
+}
+
+/* El texto de las páginas: Markdown corriente, así que todo lo que lleva se estiliza aquí */
+
+.prosa {
+  max-width: var(--ancho-texto);
+}
+
+.prosa > :first-child {
+  margin-top: 0;
+}
+
+.prosa h2,
+.prosa h3,
+.prosa h4 {
+  margin: 2.25rem 0 0.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.prosa h2 {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.prosa h3 {
+  margin-top: 1.75rem;
+  font-size: 1.1875rem;
+}
+
+.prosa p,
+.prosa ul,
+.prosa ol,
+.prosa pre,
+.prosa blockquote,
+.prosa table {
+  margin: 1rem 0 0;
+}
+
+.prosa ul,
+.prosa ol {
+  padding-left: 1.5rem;
+}
+
+.prosa li + li {
+  margin-top: 0.4rem;
+}
+
+.prosa code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--codigo);
+  font: 0.875em var(--mono);
+}
+
+.prosa pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--noche);
+  color: var(--noche-texto);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.prosa pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.prosa blockquote {
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--acento);
+  border-radius: 0 8px 8px 0;
+  background: var(--codigo);
+}
+
+.prosa blockquote p {
+  margin-top: 0.5rem;
+}
+
+.prosa blockquote p:first-child {
+  margin-top: 0;
+}
+
+.prosa table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.prosa th,
+.prosa td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--linea);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prosa th {
+  background: var(--codigo);
+  color: var(--tinta);
+}
+
+.prosa figure {
+  margin: 1.75rem 0;
+}
+
+.prosa img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.prosa figcaption {
+  margin-top: 0.5rem;
+  color: var(--apagado);
+  font-size: 0.9375rem;
+}
+
+/* El enlace permanente de cada encabezado, que solo se ve al señalarlo */
+
+.ancla {
+  margin-left: 0.4em;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+
+h2:hover .ancla,
+h3:hover .ancla,
+.ancla:focus {
+  opacity: 1;
+}
+
+/* La portada */
+
+.inicio {
+  padding-block: 3.5rem 4.5rem;
+}
+
+.inicio__cabecera {
+  max-width: var(--ancho-texto);
+  margin-bottom: 2rem;
+}
+
+.inicio__lema {
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  background: var(--acento);
+  color: var(--fondo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.inicio__seccion {
+  margin-top: 3rem;
+}
+
+.inicio__seccion h2 {
+  margin: 0;
+  font-size: 1.625rem;
+  letter-spacing: -0.01em;
+}
+
+.inicio__resumen {
+  margin: 0.4rem 0 0;
+}
+
+.inicio__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inicio__tarjetas a {
+  display: block;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.inicio__tarjetas a:hover {
+  border-color: var(--acento);
+}
+
+.inicio__tarjetas strong {
+  display: block;
+  font-size: 1.0625rem;
+}
+
+.inicio__tarjetas span {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--texto);
+  font-size: 0.9375rem;
+}
+
+/* Una página de la documentación: el menú a la izquierda, el texto en el centro y el índice de la página a la derecha */
+
+.doc {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr) 13rem;
+  gap: 2.5rem;
+  align-items: start;
+  padding-block: 2.5rem 5rem;
+}
+
+.doc__menu,
+.doc__indice {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  font-size: 0.9375rem;
+}
+
+.doc__menu ul,
+.doc__indice ul,
+.doc__plegable ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc__seccion {
+  margin: 1.5rem 0 0.4rem;
+  color: var(--apagado);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.doc__menu .doc__seccion:first-child,
+.doc__plegable .doc__seccion:first-of-type,
+.doc__indice .doc__seccion {
+  margin-top: 0;
+}
+
+.doc__menu a,
+.doc__indice a,
+.doc__plegable a {
+  display: block;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  border-left: 2px solid var(--linea);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.doc__menu a:hover,
+.doc__indice a:hover,
+.doc__plegable a:hover {
+  color: var(--acento);
+}
+
+.doc__menu a[aria-current="page"],
+.doc__plegable a[aria-current="page"] {
+  border-left-color: var(--acento);
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.doc__indice--3 a {
+  padding-left: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.doc__migas {
+  margin: 0 0 0.4rem;
+  color: var(--apagado);
+  font-size: 0.875rem;
+}
+
+.doc__resumen {
+  margin: 0.9rem 0 0;
+  font-size: 1.1875rem;
+}
+
+.doc__cuerpo .prosa {
+  margin-top: 2rem;
+}
+
+.doc__cuerpo > header + .prosa {
+  margin-top: 2rem;
+}
+
+/* Los desplegables del menú y del índice, que solo existen en pantallas estrechas */
+
+.doc__plegable {
+  display: none;
+  margin: 1.25rem 0 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+
+.doc__plegable summary {
+  color: var(--tinta);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.doc__plegable[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.doc__plegable + header {
+  margin-top: 1.5rem;
+}
+
+/* Anterior y siguiente, y el enlace para editar la página */
+
+.doc__pasos {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+.doc__paso {
+  max-width: 48%;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.doc__paso span {
+  display: block;
+  color: var(--apagado);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.doc__paso--adelante {
+  margin-left: auto;
+  text-align: right;
+}
+
+.doc__editar {
+  margin: 1.5rem 0 0;
+  color: var(--apagado);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 70rem) {
+  .doc {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .doc__indice {
+    display: none;
+  }
+
+  .doc__plegable--indice {
+    display: block;
+  }
+}
+
+@media (max-width: 48rem) {
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .doc__menu {
+    display: none;
+  }
+
+  .doc__plegable--menu {
+    display: block;
+    margin-top: 0;
+  }
+}

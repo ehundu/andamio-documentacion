@@ -1,0 +1,12 @@
+# Las secciones de la documentación, en el orden en que salen en el menú y en el «anterior» y «siguiente».
+# Cada una es una carpeta de contenido/ con la misma clave (empezar/, guias/, referencia/), y cada carpeta
+# lleva un _datos.yml que dice `seccion: <clave>`. Para añadir una sección, una entrada nueva aquí y su carpeta.
+- clave: empezar
+  titulo: Empezar
+  resumen: Lo primero que necesitas para tener la documentación funcionando.
+- clave: guias
+  titulo: Guías
+  resumen: Una idea por página, con el ejemplo primero.
+- clave: referencia
+  titulo: Referencia
+  resumen: Los detalles exactos, para cuando ya sabes lo que buscas.

@@ -1,0 +1,6 @@
+{# El índice «En esta página»: los encabezados ## y ###, con los id que Ehundu les da (sección `encabezados` de sitio.yml) #}
+<ul>
+  {% for e in pagina.encabezados|filter(e => e.nivel <= 3) %}
+  <li class="doc__indice--{{ e.nivel }}"><a href="#{{ e.id }}">{{ e.texto }}</a></li>
+  {% endfor %}
+</ul>

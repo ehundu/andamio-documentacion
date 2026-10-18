@@ -1,0 +1,10 @@
+# Datos que se repiten en varias páginas. En una plantilla son `datos.cliente.nombre`, y en un texto
+# en Markdown, [dato clave="cliente.nombre"].
+nombre: Mi proyecto
+lema: Documentación de Mi proyecto.
+
+# El repositorio donde viven estos ficheros, por ejemplo https://github.com/tu-usuario/tu-repositorio. Con él, la
+# cabecera enseña un enlace al repositorio y cada página, un «Editar esta página» que abre su fichero en GitHub.
+# Mientras esté vacío, ninguno de los dos sale. La rama es la que se edita.
+repositorio: ""
+rama: main

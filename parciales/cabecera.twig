@@ -1,0 +1,8 @@
+<header class="cabecera">
+  <div class="contenedor cabecera__barra">
+    <a class="cabecera__nombre" href="/">{{ datos.cliente.nombre }}</a>
+    {% if datos.cliente.repositorio %}
+    <a class="cabecera__enlace" href="{{ datos.cliente.repositorio }}" target="_blank" rel="noopener noreferrer">Repositorio<span class="oculto"> (se abre en una pestaña nueva)</span></a>
+    {% endif %}
+  </div>
+</header>

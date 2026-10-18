@@ -1,0 +1,32 @@
+# Lo único obligatorio es el nombre y la dirección del sitio, sin ruta
+nombre: Mi documentación
+url: https://ejemplo.com
+
+formato: 1
+idioma: es
+zonaHoraria: Europe/Madrid
+
+# Los encabezados de las páginas (## y ###) llevan un id y un enlace permanente, y con ellos se hace el índice
+# «En esta página» de cada una
+encabezados:
+  niveles: [2, 3]
+  enlace: "#"
+  clase: ancla
+  etiqueta: Enlace a «{texto}»
+
+# Un enlace a otro dominio escrito en Markdown se abre en otra pestaña, con un aviso para los lectores de pantalla
+enlacesExternos:
+  aviso: (se abre en una pestaña nueva)
+  clase: oculto
+  noreferrer: sí
+
+# Para publicar con `php vendor/bin/ehundu desplegar`, descomenta y rellena esta sección.
+# La contraseña no va aquí, que se comparte y se versiona: va en un fichero .secretos.yml
+# (ver el README.md).
+#
+# despliegue:
+#   destino: sftp
+#   servidor: sftp.ejemplo.com
+#   usuario: usuario
+#   ruta: /home/usuario/www
+#   huella: SHA256:...   # la da el primer despliegue; compruébala con quien administra el servidor
