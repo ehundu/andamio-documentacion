@@ -1,0 +1,29 @@
+{% extends 'plantillas/base.twig' %}
+
+{# La página del buscador. Todo ocurre en el navegador: publico/js/buscar.js descarga el índice (un JSON que genera
+   contenido/buscar-indice.twig), lo consulta mientras se escribe y no envía nada a ningún sitio. Sin JavaScript el
+   formulario no hace nada, y la página lo dice. Los textos, en datos/buscar.yml #}
+{% block cuerpo %}
+{% set t = datos.buscar %}
+<article class="contenedor pagina buscar">
+  <h1>{{ pagina.titulo }}</h1>
+  <div class="prosa">{{ pagina.contenido }}</div>
+
+  <form class="buscar__formulario" role="search" method="get" action="{{ t.ruta }}" data-indice="{{ t.indice }}"
+        data-vacio="{{ t.vacio }}" data-cargando="{{ t.cargando }}" data-error="{{ t.error }}" data-ninguno="{{ t.ninguno }}"
+        data-uno="{{ t.uno }}" data-varios="{{ t.varios }}" data-limite="{{ t.limite }}">
+    <label class="oculto" for="buscar-q">{{ t.marcador }}</label>
+    <input id="buscar-q" name="q" type="search" placeholder="{{ t.marcador }}" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+    <button class="boton" type="submit">{{ t.boton }}</button>
+  </form>
+
+  <p class="buscar__estado" role="status" aria-live="polite">{{ t.vacio }}</p>
+  <ol class="buscar__resultados"></ol>
+  <noscript><p class="buscar__sinjs">{{ t.sinJs }} <a href="/">{{ datos.cliente.nombre }}</a></p></noscript>
+</article>
+{% endblock %}
+
+{# El script solo se carga aquí: el resto de las páginas no lo necesitan #}
+{% block scripts %}
+<script src="{{ version('js/buscar.js') }}" defer></script>
+{% endblock %}

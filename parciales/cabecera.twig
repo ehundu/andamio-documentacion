@@ -1,6 +1,15 @@
 <header class="cabecera">
   <div class="contenedor cabecera__barra">
     <a class="cabecera__nombre" href="/">{{ datos.cliente.nombre }}</a>
+    {# El buscador lleva a su página (plantillas/buscar.twig), que es donde se consulta el índice: aquí no hace falta
+       JavaScript. En la propia página del buscador no sale, porque ya tiene el suyo #}
+    {% if pagina.url != datos.buscar.ruta %}
+    <form class="cabecera__buscar" role="search" method="get" action="{{ datos.buscar.ruta }}">
+      <label class="oculto" for="cabecera-buscar">{{ datos.buscar.marcador }}</label>
+      <input id="cabecera-buscar" name="q" type="search" placeholder="{{ datos.buscar.boton }}…" autocomplete="off" spellcheck="false">
+      <button type="submit"><span class="cabecera__lupa" aria-hidden="true"></span><span class="oculto">{{ datos.buscar.boton }}</span></button>
+    </form>
+    {% endif %}
     {% if datos.cliente.repositorio %}
     <a class="cabecera__enlace" href="{{ datos.cliente.repositorio }}" target="_blank" rel="noopener noreferrer">Repositorio<span class="oculto"> (se abre en una pestaña nueva)</span></a>
     {% endif %}

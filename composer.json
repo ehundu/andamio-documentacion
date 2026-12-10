@@ -1,6 +1,6 @@
 {
     "name": "ehundu/andamio-documentacion",
-    "description": "Una documentación hecha con Ehundu, con menú por secciones, índice de cada página, anterior y siguiente y enlace para editarla, para empezar.",
+    "description": "Una documentación hecha con Ehundu, con menú por secciones, índice de cada página, anterior y siguiente, buscador y enlace para editarla, para empezar.",
     "type": "project",
     "license": "MIT",
     "keywords": [

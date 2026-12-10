@@ -1,0 +1,9 @@
+---
+url: /buscar.json
+plantilla: false
+listada: no
+---
+{#- El índice de la búsqueda: un JSON con todas las páginas y sus secciones. Lo escribe parciales/busqueda-indice.twig y lo
+    descarga publico/js/buscar.js cuando alguien abre la página del buscador. Si cambias su dirección, cámbiala también
+    en `indice` de datos/buscar.yml -#}
+{%- include 'parciales/busqueda-indice.twig' -%}

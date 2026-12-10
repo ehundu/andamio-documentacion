@@ -1,0 +1,20 @@
+# Los textos y las direcciones del buscador. En una plantilla son `datos.buscar.boton`, y el JavaScript recibe los
+# mensajes desde plantillas/buscar.twig. Si escribes la documentación en otro idioma, tradúcelos aquí.
+
+# La página del buscador (contenido/buscar.md) y el índice que lee (contenido/buscar-indice.twig). Si cambias
+# alguna dirección, cambia también la `url` de esos dos ficheros.
+ruta: /buscar/
+indice: /buscar.json
+
+marcador: Buscar en la documentación
+boton: Buscar
+
+# Lo que dice la página mientras tanto. {q} es lo que se ha escrito, {n} el número de resultados y {m} cuántos se enseñan
+vacio: "Escribe lo que buscas: una palabra o varias."
+cargando: Cargando el índice…
+error: No se ha podido cargar el índice de la búsqueda. Prueba de nuevo o vuelve al inicio.
+ninguno: Nada coincide con «{q}». Prueba con menos palabras o con otra forma de decirlo.
+uno: 1 resultado para «{q}»
+varios: "{n} resultados para «{q}»"
+limite: "{n} resultados para «{q}»; se enseñan los primeros {m}"
+sinJs: La búsqueda necesita JavaScript. Sin él, la portada enseña todas las páginas.

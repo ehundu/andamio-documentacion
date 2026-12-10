@@ -5,7 +5,13 @@ orden: 30
 ---
 ## ¿Tiene buscador?
 
-No. Ehundu todavía no genera un índice de búsqueda. Mientras tanto, la portada lista todas las páginas con su descripción, y el navegador busca dentro de cada una con `Ctrl + F`. Si la documentación crece mucho, un servicio de búsqueda externo se enlaza o se incrusta desde `plantillas/base.twig`.
+Sí. El campo de la cabecera lleva a la página [Buscar](/buscar/), que busca en el texto de todas las páginas y de sus secciones y enseña el trozo donde aparece lo que has escrito.
+
+La búsqueda se hace en el navegador, sin servidor y sin enviar nada a ningún sitio. Al compilar, Ehundu escribe un índice con el texto de la documentación (`buscar.json`) y un poco de JavaScript (`js/buscar.js`) lo consulta mientras se escribe. Salen las páginas y las secciones que contienen todas las palabras, como principio de palabra y sin distinguir mayúsculas ni tildes, con las coincidencias del título por delante.
+
+Se indexan las páginas del menú, es decir, las de la colección «documentacion». El visitante se descarga el índice entero la primera vez que busca: cuanto más texto, más pesa (el de la documentación completa de Ehundu ronda los 110 KB comprimido). Si tu documentación crece hasta que eso sea demasiado, un servicio de búsqueda externo se enlaza o se incrusta desde `plantillas/base.twig`.
+
+Los mensajes del buscador están en `datos/buscar.yml`, por si escribes en otro idioma. Y si no lo quieres, borra `contenido/buscar.md`, `contenido/buscar-indice.twig`, `plantillas/buscar.twig`, `parciales/busqueda-indice.twig`, `publico/js/buscar.js` y `datos/buscar.yml`, y quita el `<form>` de `parciales/cabecera.twig`.
 
 ## ¿Puedo tener varias versiones de la documentación?
 

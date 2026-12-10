@@ -559,3 +559,165 @@ h3:hover .ancla,
     margin-top: 0;
   }
 }
+
+/* El buscador: el formulario de la cabecera (un campo y una lupa, que lleva a la página del buscador) y la propia
+   página, con el campo, el estado y los resultados. Los resultados los dibuja publico/js/buscar.js */
+
+.cabecera__buscar {
+  display: flex;
+  flex: 1 1 12rem;
+  max-width: 20rem;
+  margin-left: auto;
+}
+
+.cabecera__buscar input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--linea);
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.cabecera__buscar button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--linea);
+  border-radius: 0 8px 8px 0;
+  background: var(--codigo);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.cabecera__buscar button:hover {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--fondo);
+}
+
+/* En pantallas estrechas el campo ocupa todo el ancho, bajo el nombre. Con menos de 16 px, el Safari del iPhone acerca
+   la página al enfocar el campo */
+@media (max-width: 48rem) {
+  .cabecera__buscar {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .cabecera__buscar input {
+    font-size: 1rem;
+  }
+}
+
+/* La lupa, dibujada con un círculo y un palo: no hace falta ningún fichero más */
+.cabecera__lupa {
+  position: relative;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.cabecera__lupa::after {
+  content: "";
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.3rem;
+  width: 0.4rem;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+.buscar .prosa {
+  margin-top: 1rem;
+}
+
+.buscar__formulario {
+  display: flex;
+  gap: 0.6rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.buscar__formulario input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.buscar__formulario .boton {
+  margin-top: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.buscar__estado {
+  margin: 0 0 1.25rem;
+  color: var(--apagado);
+  font-size: 0.9375rem;
+}
+
+.buscar__resultados {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.buscar__resultados li + li {
+  margin-top: 0.5rem;
+}
+
+.buscar__resultados a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.buscar__resultados a:hover,
+.buscar__resultados a:focus-visible {
+  border-color: var(--acento);
+}
+
+.buscar__resultados strong {
+  display: block;
+  color: var(--tinta);
+}
+
+.buscar__donde {
+  display: block;
+  color: var(--apagado);
+  font-size: 0.8125rem;
+}
+
+.buscar__texto {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  /* El texto de un ejemplo puede traer una ruta o una línea sin espacios */
+  overflow-wrap: anywhere;
+}
+
+/* Lo buscado, en el fragmento: el color de acento muy aclarado, para que el texto siga siendo legible */
+.buscar__texto mark {
+  padding: 0 0.1em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--acento) 22%, transparent);
+  color: var(--tinta);
+}

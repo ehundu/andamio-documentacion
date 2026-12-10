@@ -1,6 +1,6 @@
 # Andamio de documentación para Ehundu
 
-Una documentación hecha con [Ehundu](https://ehundu.com), el generador de sitios estáticos en PHP. Es un andamio: la estructura de partida de una documentación, con el menú por secciones, el índice de cada página, el «anterior» y «siguiente» y un enlace para editar cada página en tu repositorio. Cambias los textos, los datos y el CSS, y es tuyo.
+Una documentación hecha con [Ehundu](https://ehundu.com), el generador de sitios estáticos en PHP. Es un andamio: la estructura de partida de una documentación, con el menú por secciones, el índice de cada página, el «anterior» y «siguiente», un buscador y un enlace para editar cada página en tu repositorio. Cambias los textos, los datos y el CSS, y es tuyo.
 
 Puedes verlo funcionando, sin instalar nada, en [andamio-documentacion.ehundu.com](https://andamio-documentacion.ehundu.com/).
 
@@ -34,12 +34,14 @@ Las páginas se agrupan en secciones. Cada sección es una carpeta de `contenido
 sitio.yml                  el nombre, la dirección, los encabezados y adónde se publica
 contenido/                 las páginas, en Markdown: cada fichero es una página
   index.md                 la portada
+  buscar.md                la página del buscador (y buscar-indice.twig, el índice que lee)
   empezar/, guias/, referencia/
                            las secciones; cada una con su _datos.yml
 datos/                     las secciones del menú, el nombre del proyecto y su repositorio
+                           y los mensajes del buscador
 plantillas/                el HTML de cada tipo de página, con Twig
-parciales/                 trozos de HTML que reutilizan las plantillas (el menú y el índice)
-publico/                   el CSS y el icono: se copia tal cual a la raíz
+parciales/                 trozos de HTML que reutilizan las plantillas (la cabecera, el menú, el índice y el de la búsqueda)
+publico/                   el CSS, el JavaScript del buscador y el icono: se copia tal cual a la raíz
 ```
 
 `salida/` (el sitio compilado) y `.ehundu/` (lo que recuerda el motor) los crea Ehundu y no se versionan.
@@ -53,7 +55,11 @@ publico/                   el CSS y el icono: se copia tal cual a la raíz
 
 ## Lo que no trae
 
-No tiene buscador, ni versiones, ni varios idiomas. Las preguntas frecuentes de la propia documentación cuentan cómo resolver cada cosa.
+No tiene versiones ni varios idiomas. Las preguntas frecuentes de la propia documentación cuentan cómo resolver cada cosa.
+
+## El buscador
+
+El campo de la cabecera lleva a la página `/buscar/`, que busca en el texto de todas las páginas y de sus secciones. Se hace en el navegador, sin servidor: al compilar, Ehundu escribe un índice (`buscar.json`) y un poco de JavaScript lo consulta. Los mensajes están en `datos/buscar.yml`. Si no lo quieres, las preguntas frecuentes de la documentación dicen qué ficheros borrar.
 
 ## Publicarlo
 
