@@ -19,7 +19,7 @@
     "homepage": "https://ehundu.com/documentacion/empezar/",
     "require": {
         "php": ">=8.4",
-        "ehundu/ehundu": "^1.0"
+        "ehundu/ehundu": "^1.3"
     },
     "scripts": {
         "servir": "ehundu servir",

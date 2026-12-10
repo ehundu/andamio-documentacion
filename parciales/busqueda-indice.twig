@@ -26,9 +26,7 @@
     {%- endif -%}
   {%- endfor -%}
   {%- for s in secciones -%}
-    {#- Lo de `</head` se parte: el motor añade su etiqueta generator antes del primer `</head>` de cualquier salida, también
-        de un JSON (hasta la 1.3), y una documentación que enseñe una plantilla con ese cierre lo recibiría dentro de una cadena #}
-    {%- set texto = s.x|striptags|replace(limpiar)|replace({'</head': '</ head'})|trim -%}
+    {%- set texto = s.x|striptags|replace(limpiar)|trim -%}
     {%- if s.id == '' -%}
       {%- set filas = filas|merge([{u: p.url, t: p.titulo, d: p.descripcion}|merge(texto ? {x: texto} : {})]) -%}
     {%- else -%}
